@@ -145,32 +145,35 @@ export default function SECAnalyzer() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-white">
       <div className="max-w-4xl mx-auto px-4 py-8">
         {/* Header */}
-        <div className="text-center mb-10">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">
-            🏛️ SEC Filing Analyzer
+        <div className="text-center mb-10 p-8 bg-white">
+          <h1 className="text-6xl font-black text-black mb-6 uppercase tracking-tight">
+            🏛️ SEC FILING ANALYZER
           </h1>
-          <p className="text-gray-600 text-lg">
-            Get AI-powered insights from SEC filings in seconds
+          <p className="text-black text-xl font-bold uppercase tracking-wide">
+            GET AI-POWERED INSIGHTS FROM SEC FILINGS IN SECONDS
+          </p>
+          <p className="text-black text-xl font-bold uppercase tracking-wide">
+            SUPPORTS 10K, 10Q and 8K filings from SNP 100 companies
           </p>
         </div>
 
         {/* Chat Interface */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 mb-8 overflow-hidden">
-          <div className="p-5 bg-gray-50">
-            <h2 className="text-lg font-semibold text-gray-800">💬 Ask a Question</h2>
+        <div className="bg-white border-4 border-black mb-8">
+          <div className="p-6 bg-white border-b-4 border-black">
+            <h2 className="text-2xl font-black text-black uppercase tracking-wide">ASK A QUESTION</h2>
           </div>
           
-          <div className="p-5">
-            <div className="flex space-x-3">
+          <div className="p-6 bg-white">
+            <div className="flex space-x-4">
               <textarea
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="E.g., 'What was Apple's revenue in Q1 2024?'"
-                className="flex-1 p-4 text-gray-900 border border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none resize-none placeholder-gray-500"
-                rows={2}
+                className="flex-1 p-4 text-black bg-white border-4 border-black font-bold placeholder-gray-600 focus:outline-none resize-none"
+                rows={3}
                 disabled={loading}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && !e.shiftKey) {
@@ -182,15 +185,15 @@ export default function SECAnalyzer() {
               <button
                 onClick={handleSubmit}
                 disabled={loading || !query.trim()}
-                className="px-6 py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors duration-200"
+                className="px-8 py-4 bg-black text-white font-black text-lg uppercase tracking-wide hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed border-4 border-black"
               >
                 {loading ? (
-                  <svg className="animate-spin h-5 w-5 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                  </svg>
+                  <div className="flex items-center space-x-2">
+                    <div className="w-6 h-6 border-4 border-white border-t-transparent animate-spin"></div>
+                    <span>LOADING</span>
+                  </div>
                 ) : (
-                  <span>Send</span>
+                  <span>SEND</span>
                 )}
               </button>
             </div>
@@ -198,22 +201,23 @@ export default function SECAnalyzer() {
 
           {/* Response */}
           {(response || loading) && (
-            <div className="bg-gray-50 text-gray-900 p-6">
+            <div className="bg-white text-black p-6 border-t-4 border-black">
               {loading && !response && (
-                <div className="flex items-center space-x-2 text-gray-600">
-                  <svg className="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                  </svg>
-                  <span className="text-sm">Analyzing SEC filings...</span>
+                <div className="flex items-center space-x-4 text-black">
+                  <div className="w-8 h-8 border-4 border-black border-t-transparent animate-spin"></div>
+                  <span className="text-lg font-bold uppercase tracking-wide">ANALYZING SEC FILINGS...</span>
                 </div>
               )}
               {response && (
-                <div className="bg-white p-6 rounded-lg border border-gray-200 min-h-[400px]">
+                <div className="bg-white p-6 border-4 border-black min-h-[400px]">
                   <div
-                    className="prose prose-blue max-w-none"
+                    className="bg-white prose prose-lg max-w-none text-black font-medium"
+                    style={{
+                      color: 'black',
+                      fontWeight: '500',
+                    }}
                     dangerouslySetInnerHTML={{
-                      __html: getRenderedMarkdown(response) + (loading ? '<span class="animate-pulse text-blue-500 ml-1">▌</span>' : '')
+                      __html: getRenderedMarkdown(response) + (loading ? '<span class="animate-pulse text-black ml-1 font-black text-2xl">|</span>' : '')
                     }}
                   />
                 </div>
@@ -223,19 +227,19 @@ export default function SECAnalyzer() {
         </div>
 
         {/* Example Queries */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 mb-8 overflow-hidden">
-          <div className="p-5 bg-gray-50">
-            <h2 className="text-lg font-semibold text-gray-800">💡 Example Questions</h2>
+        <div className="bg-white border-4 border-black mb-8">
+          <div className="p-6 bg-white border-b-4 border-black">
+            <h2 className="text-2xl font-black text-black uppercase tracking-wide">EXAMPLE QUESTIONS</h2>
           </div>
-          <div className="p-5 grid gap-2">
+          <div className="p-6 grid gap-4 bg-white">
             {exampleQueries.map((example, index) => (
               <button
                 key={index}
                 onClick={() => handleExampleClick(example)}
-                className="text-left p-3 bg-blue-50 hover:bg-blue-100 border border-blue-200 hover:border-blue-300 rounded-lg transition-colors duration-200 text-sm"
+                className="text-left p-4 bg-blue-50 hover:bg-blue-100 border-2 border-blue-600 hover:border-blue-800 font-bold text-blue-700 hover:text-blue-900 uppercase tracking-wide transition-all duration-200"
                 disabled={loading}
               >
-                <span className="text-blue-700">{example}</span>
+                {example}
               </button>
             ))}
           </div>
@@ -243,29 +247,29 @@ export default function SECAnalyzer() {
 
         {/* Company Info Card */}
         {info && (
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+          <div className="bg-white border-4 border-black">
             <div
-              className="p-5 bg-gray-50 flex justify-between items-center cursor-pointer"
+              className="p-6 bg-white border-b-4 border-black flex justify-between items-center cursor-pointer hover:bg-gray-100"
               onClick={() => setShowCompanies(!showCompanies)}
             >
-              <h2 className="text-lg font-semibold text-gray-800">📊 Supported Companies</h2>
-              <span className="text-sm text-blue-600">{showCompanies ? "Hide" : "Show"}</span>
+              <h2 className="text-2xl font-black text-black uppercase tracking-wide">SUPPORTED COMPANIES</h2>
+              <span className="text-xl font-black text-black uppercase tracking-wide">{showCompanies ? "HIDE" : "SHOW"}</span>
             </div>
             {showCompanies && (
-              <div className="p-5">
-                <div className="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-2">
+              <div className="p-6 bg-white">
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
                   {info.supported_companies.map((company) => (
                     <div 
                       key={company}
-                      className="bg-blue-50 text-blue-700 px-2 py-1 rounded text-center font-medium text-sm"
+                      className="bg-white border-3 border-black px-4 py-2 text-center font-black text-black uppercase tracking-wide text-sm"
                     >
                       {company}
                     </div>
                   ))}
                 </div>
-                <div className="mt-4 text-xs text-gray-600">
-                  <span className="font-semibold">Filing Types:</span> {info.filing_types.join(', ')} | 
-                  <span className="font-semibold"> Time Period:</span> {info.time_period}
+                <div className="mt-6 text-sm text-black font-bold uppercase tracking-wide border-t-4 border-black pt-4">
+                  <span className="font-black">FILING TYPES:</span> {info.filing_types.join(', ')} | 
+                  <span className="font-black"> TIME PERIOD:</span> {info.time_period}
                 </div>
               </div>
             )}
@@ -273,8 +277,9 @@ export default function SECAnalyzer() {
         )}
 
         {/* Footer */}
-        <div className="text-center mt-10 text-gray-500 text-sm">
-          <p>Made with ❤️ by Nishant</p>
+        <div className="text-center mt-10 p-6 bg-white">
+          <p className="text-black font-black text-lg uppercase tracking-wide">MADE WITH ❤️ BY NISHANT</p>
+          <p className="text-black font-bold text-sm tracking-wide mt-2">MESSAGE nishant19072003@gmail.com FOR FEEDBACK AND SUPPORT</p>
         </div>
       </div>
     </div>
