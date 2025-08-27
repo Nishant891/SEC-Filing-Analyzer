@@ -161,8 +161,8 @@ export default function SECAnalyzer() {
         </div>
 
         {/* Chat Interface */}
-        <div className="bg-white border-4 border-black mb-8">
-          <div className="p-6 bg-white border-b-4 border-black">
+        <div className="bg-white border-2 border-black mb-8">
+          <div className="p-6 bg-white border-b-2 border-black">
             <h2 className="text-2xl font-black text-black uppercase tracking-wide">ASK A QUESTION</h2>
           </div>
           
@@ -172,7 +172,7 @@ export default function SECAnalyzer() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="E.g., 'What was Apple's revenue in Q1 2024?'"
-                className="flex-1 p-4 text-black bg-white border-4 border-black font-bold placeholder-gray-600 focus:outline-none resize-none"
+                className="flex-1 p-4 text-black bg-white border-2 border-black font-bold placeholder-gray-600 focus:outline-none resize-none"
                 rows={3}
                 disabled={loading}
                 onKeyDown={(e) => {
@@ -185,11 +185,11 @@ export default function SECAnalyzer() {
               <button
                 onClick={handleSubmit}
                 disabled={loading || !query.trim()}
-                className="px-8 py-4 bg-black text-white font-black text-lg uppercase tracking-wide hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed border-4 border-black"
+                className="px-8 py-4 bg-black text-white font-black text-lg uppercase tracking-wide hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed border-2 border-black"
               >
                 {loading ? (
                   <div className="flex items-center space-x-2">
-                    <div className="w-6 h-6 border-4 border-white border-t-transparent animate-spin"></div>
+                    <div className="w-6 h-6 border-2 border-white border-t-transparent animate-spin"></div>
                     <span>LOADING</span>
                   </div>
                 ) : (
@@ -201,15 +201,15 @@ export default function SECAnalyzer() {
 
           {/* Response */}
           {(response || loading) && (
-            <div className="bg-white text-black p-6 border-t-4 border-black">
+            <div className="bg-white text-black p-6 border-t-2 border-black">
               {loading && !response && (
                 <div className="flex items-center space-x-4 text-black">
-                  <div className="w-8 h-8 border-4 border-black border-t-transparent animate-spin"></div>
+                  <div className="w-8 h-8 border-2 border-black border-t-transparent animate-spin"></div>
                   <span className="text-lg font-bold uppercase tracking-wide">ANALYZING SEC FILINGS...</span>
                 </div>
               )}
               {response && (
-                <div className="bg-white p-6 border-4 border-black min-h-[400px]">
+                <div className="bg-white p-6 border-2 border-black min-h-[400px]">
                   <div
                     className="bg-white prose prose-lg max-w-none text-black font-medium"
                     style={{
@@ -227,8 +227,8 @@ export default function SECAnalyzer() {
         </div>
 
         {/* Example Queries */}
-        <div className="bg-white border-4 border-black mb-8">
-          <div className="p-6 bg-white border-b-4 border-black">
+        <div className="bg-white border-2 border-black mb-8">
+          <div className="p-6 bg-white border-b-2 border-black">
             <h2 className="text-2xl font-black text-black uppercase tracking-wide">EXAMPLE QUESTIONS</h2>
           </div>
           <div className="p-6 grid gap-4 bg-white">
@@ -247,9 +247,9 @@ export default function SECAnalyzer() {
 
         {/* Company Info Card */}
         {info && (
-          <div className="bg-white border-4 border-black">
+          <div className="bg-white border-2 border-black">
             <div
-              className="p-6 bg-white border-b-4 border-black flex justify-between items-center cursor-pointer hover:bg-gray-100"
+              className="p-6 bg-white border-b-2 border-black flex justify-between items-center cursor-pointer hover:bg-gray-100"
               onClick={() => setShowCompanies(!showCompanies)}
             >
               <h2 className="text-2xl font-black text-black uppercase tracking-wide">SUPPORTED COMPANIES</h2>
@@ -261,13 +261,13 @@ export default function SECAnalyzer() {
                   {info.supported_companies.map((company) => (
                     <div 
                       key={company}
-                      className="bg-white border-3 border-black px-4 py-2 text-center font-black text-black uppercase tracking-wide text-sm"
+                      className="bg-white border-2 border-black px-4 py-2 text-center font-black text-black uppercase tracking-wide text-sm"
                     >
                       {company}
                     </div>
                   ))}
                 </div>
-                <div className="mt-6 text-sm text-black font-bold uppercase tracking-wide border-t-4 border-black pt-4">
+                <div className="mt-6 text-sm text-black font-bold uppercase tracking-wide border-t-2 border-black pt-4">
                   <span className="font-black">FILING TYPES:</span> {info.filing_types.join(', ')} | 
                   <span className="font-black"> TIME PERIOD:</span> {info.time_period}
                 </div>
